@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications | Institute Portal{% endblock %}
+
+{% block content %}
+<h2>Notifications</h2>
+<a href="/notifications/read-all" class="btn btn-secondary mb-3">Mark All as Read</a>
+{% if notifications %}
+    <ul class="list-group">
+    {% for note in notifications %}
+        <li class="list-group-item {% if not note.read %}list-group-item-warning{% endif %}">
+            <strong>{{ note.title }}</strong> - {{ note.message }} <small>({{ note.created_at }})</small>
+            {% if note.action_url %}
+            <a href="{{ note.action_url }}" class="btn btn-sm btn-primary">Take Action</a>
+            {% endif %}
+            <form action="/notifications/{{ note.id }}/read" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-success">Mark as Read</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No notifications.</p>
+{% endif %}
+{% endblock %}

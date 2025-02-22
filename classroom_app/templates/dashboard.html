@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Institute Portal{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Welcome, {{ user.full_name }}!</h2>
+        <div>
+            {% if user.is_professor %}
+            <a href="/classes/create" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i>Create Class
+            </a>
+            {% else %}
+            <a href="/classes/join-class" class="btn btn-primary">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Join Class
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if user.is_professor and teaching_courses %}
+    <div class="mb-5">
+        <h3 class="mb-4">Classes You Teach</h3>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for course in teaching_courses %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ course.subject }}</h6>
+                        {% if course.description %}
+                        <p class="card-text">{{ course.description }}</p>
+                        {% endif %}
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-info me-2">Class Code:</span>
+                            <code class="me-2">{{ course.class_code }}</code>
+                            <button class="btn btn-sm btn-outline-primary copy-class-code"
+                                    data-bs-toggle="tooltip" 
+                                    data-bs-placement="top" 
+                                    title="Copy class code">
+                                <i class="bi bi-clipboard"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="/class/{{ course.id }}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Enter Class
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if enrolled_courses %}
+    <div class="mb-5">
+        <h3 class="mb-4">Classes You're Enrolled In</h3>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for enrollment in enrolled_courses %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ enrollment.classroom.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ enrollment.classroom.subject }}</h6>
+                        {% if enrollment.classroom.description %}
+                        <p class="card-text">{{ enrollment.classroom.description }}</p>
+                        {% endif %}
+                        <p class="card-text">
+                            <small class="text-muted">
+                                Professor: {{ enrollment.classroom.owner.full_name }}
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="/class/{{ enrollment.classroom.id }}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Enter Class
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if not enrolled_courses and not teaching_courses %}
+    <div class="text-center py-5">
+        <div class="display-1 text-muted mb-4">
+            <i class="bi bi-mortarboard"></i>
+        </div>
+        <h3 class="text-muted mb-4">No Classes Yet</h3>
+        {% if user.is_professor %}
+        <p class="lead mb-4">Start by creating your first class!</p>
+        <a href="/classes/create" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle me-2"></i>Create Class
+        </a>
+        {% else %}
+        <p class="lead mb-4">Join a class using the class code provided by your professor.</p>
+        <a href="/classes/join-class" class="btn btn-primary btn-lg">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Join Class
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+
+    // Copy class code functionality
+    document.querySelectorAll('.copy-class-code').forEach(button => {
+        button.addEventListener('click', function() {
+            const codeElement = this.previousElementSibling;
+            const code = codeElement.textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const tooltip = bootstrap.Tooltip.getInstance(this);
+                const originalTitle = this.getAttribute('data-bs-original-title');
+                
+                this.setAttribute('data-bs-original-title', 'Copied!');
+                tooltip.show();
+                
+                setTimeout(() => {
+                    this.setAttribute('data-bs-original-title', originalTitle);
+                    tooltip.hide();
+                }, 2000);
+            });
+        });
+    });
+});
+</script>
+{% endblock %}

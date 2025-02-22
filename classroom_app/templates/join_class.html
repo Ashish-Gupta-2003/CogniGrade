@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Join Class | Institute Portal{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Join a Class</h2>
+                    
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <form method="post" action="/classes/join-class">
+                        <div class="mb-4">
+                            <label for="class_code" class="form-label">Class Code</label>
+                            <input type="text" 
+                                   class="form-control form-control-lg" 
+                                   id="class_code" 
+                                   name="class_code" 
+                                   placeholder="Enter class code"
+                                   required>
+                            <div class="form-text">
+                                Enter the class code provided by your professor
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Join Class
+                            </button>
+                            <a href="/dashboard" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

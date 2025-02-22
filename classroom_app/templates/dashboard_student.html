@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student{% endblock %}
+
+{% block content %}
+<h2>Student Dashboard</h2>
+{% if classes %}
+    <h3>Enrolled Classes</h3>
+    <div class="row">
+    {% for class in classes %}
+        <div class="col-md-4">
+            <div class="card class-card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ class.name }}</h5>
+                    <p class="card-subtitle">{{ class.subject }}</p>
+                    <a href="/classes/{{ class.id }}" class="btn btn-primary">View Class</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>You are not enrolled in any classes. <a href="/classes/join-class">Join a class</a></p>
+{% endif %}
+
+{% if pending_classes %}
+    <h3>Pending Invitations</h3>
+    <ul>
+    {% for class in pending_classes %}
+        <li>{{ class.name }} - Waiting for approval</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

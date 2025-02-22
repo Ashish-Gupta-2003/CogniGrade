@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Sign Up | Institute Portal{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/login.css') }}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<script>
+    // If the page is restored from cache, force a reload
+    window.addEventListener("pageshow", function(event) {
+        if (event.persisted) {
+            window.location.reload();
+        }
+    });
+
+    // Check if user is already logged in when page becomes visible
+    document.addEventListener("visibilitychange", function() {
+        if (document.visibilityState === "visible") {
+            fetch("/auth/check-session")
+                .then(response => {
+                    if (response.ok) {
+                        // User is logged in, redirect to dashboard
+                        window.location.href = "/dashboard";
+                    }
+                })
+                .catch(() => {});
+        }
+    });
+</script>
+{% endblock %}
+{% block content %}
+<div class="login-page">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-5">
+                <div class="card login-card">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-user-plus auth-icon"></i>
+                            <h2>Create Account</h2>
+                            <p class="text-muted">Please fill in your details</p>
+                        </div>
+                        {% if error %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+                        {% endif %}
+                        <form method="post" action="/auth/signup">
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="full_name"
+                                           name="full_name"
+                                           placeholder="Full Name"
+                                           value="{{ full_name if full_name else '' }}"
+                                           required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email"
+                                           class="form-control"
+                                           id="email"
+                                           name="email"
+                                           placeholder="Email address"
+                                           value="{{ email if email else '' }}"
+                                           required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password"
+                                           class="form-control"
+                                           id="password"
+                                           name="password"
+                                           placeholder="Password"
+                                           required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password"
+                                           class="form-control"
+                                           id="confirm_password"
+                                           name="confirm_password"
+                                           placeholder="Confirm Password"
+                                           required>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="is_professor"
+                                           name="is_professor"
+                                           {{ 'checked' if is_professor else '' }}>
+                                    <label class="form-check-label" for="is_professor">
+                                        I am a professor
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    Sign Up <i class="fas fa-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                            <div class="text-center">
+                                <p class="mb-0 text-muted">
+                                    Already have an account?
+                                    <a href="/auth/login" class="text-decoration-none">Login</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

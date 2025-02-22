@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}TA Dashboard{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div class="left">
+        <button class="menu-btn">☰</button>
+        <img src="/static/img/classroom-logo.png" alt=" " class="logo">
+        <h2>AutoGrade</h2>
+    </div>
+    <div class="right">
+        <button class="add-btn">+</button>
+        <button class="grid-btn">⏹</button>
+        <a href="/profile">
+            <img src="/static/img/profile-pic.jpg" alt="Profile Picture" class="profile-pic">
+        </a>
+    </div>
+</header>
+
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <nav class="menu">
+            <a href="/dashboard/ta" class="menu-item"><span class="menu-icon">🏠</span><span class="menu-text">&nbsp; Home</span></a>
+            <a href="#teaching" class="menu-item"><span class="menu-icon">📚</span><span class="menu-text">&nbsp; Teaching</span></a>
+            <a href="#enrolled" class="menu-item"><span class="menu-icon">🎓</span><span class="menu-text">&nbsp; Enrolled</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">📂</span><span class="menu-text">&nbsp; Archived</span></a>
+            <a href="#" class="menu-item"><span class="menu-icon">⚙️</span><span class="menu-text">&nbsp; Settings</span></a>
+        </nav>
+        <a href="/logout" class="logout"><span class="menu-icon">🔒</span><span class="menu-text">Logout</span></a>
+    </aside>
+    
+    <main class="content">
+        <h1>My Courses</h1>
+        <section id="teaching">
+            <h2>Teaching</h2>
+            <div class="course-grid">
+            {% for course in teaching_courses %}
+                <a href="/classes/{{ course.id }}" class="course-card">
+                    <div class="course-header">{{ course.name }}</div>
+                    <p>{{ course.subject }}</p>
+                </a>
+            {% endfor %}
+            </div>
+        </section>
+        
+        <section id="enrolled">
+            <h2>Enrolled</h2>
+            <div class="course-grid">
+            {% for course in enrolled_courses %}
+                <a href="/classes/{{ course.id }}" class="course-card">
+                    <div class="course-header">{{ course.name }}</div>
+                    <p>{{ course.subject }}</p>
+                </a>
+            {% endfor %}
+            </div>
+        </section>
+    </main>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const menuButton = document.querySelector(".menu-btn");
+        const sidebar = document.querySelector(".sidebar");
+        menuButton.addEventListener("click", function () {
+            sidebar.classList.toggle("collapsed");
+        });
+    });
+</script>
+{% endblock %}

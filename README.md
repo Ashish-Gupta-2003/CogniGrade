@@ -1,4 +1,13 @@
-# App
+# Cognigrade App - Automated Handwritten Answer Script Grading for Schools & College
+
+## Demo Video
+
+https://github.com/user-attachments/assets/6c9ccf06-23de-4910-9352-0979f76ba63b
+
+See complete video at - [Link](https://drive.google.com/file/d/1WCD6oESae6zC9oE82pmh4F-x6Ft0ZHmp/view?usp=sharing)
+
+## More Details
+Techstack - Python FastAPI, SQLite3, JavaScript, HTML, CSS
 
 OS - Windows + WSL
 
@@ -18,3 +27,11 @@ How to run:
 2) python -m uvicorn backend.main:app
 
 Go to URL http://127.0.0.1:8000/ (or as indicated in command line)
+
+
+
+
+
+
+
+
